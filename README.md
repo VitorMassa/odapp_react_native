@@ -10,11 +10,13 @@ Será utilizada a ferramenta "android-studio" para emular a aplicação criada p
 Além dessas configurações, deve-se criar um novo device android (More Actions -> Virtual Device Manager -> Create Virtual Device (+)), recomenda-se criar um Pixel 4 (1080 x 2280 440 dpi) e usar a API "API 30 'R'; Android 11.0".
 
 **Deve-se adaptar** a raiz/android/local.properties para o teu user e localização do android SDK.
-**Conferir** que, em raiz/src/util/https.util, o baseURL = "http://10.0.2.2:PORT_IGUAL_NODE_EXPRESS/". Exemplo da máquina de desenvolviment: baseURL: "http://10.0.2.2:8080/",
+**Conferir** que, em raiz/src/util/https.util, o baseURL = "http://10.0.2.2:PORT_IGUAL_NODE_EXPRESS/". Exemplo da máquina de desenvolviment: baseURL: "http://10.0.2.2:8080/", assim confirmando aonde o react-native deve ir para comunicar com o node.
+**Conferir** também que, o ADB esteja "funcionando", ou ao menos está como variável de ambiente. Para isso, no terminal da raiz do projeto react, escreva adb version, caso ele não reconhecer, procure por adb.exe em C:\Users\SEU_USUARIO\AppData\Local\Android\Sdk\platform-tools (para te agilizar), caso não encontre nada lá, deu algum problema ao instalar as ferramentas via android-studio. Caso tu encontre, mas o terminal não esteja reconhecendo, siga essas etapas: WIN + s -> Escreva no buscador: "variáveis de ambiente" -> Selecione "Editar as variaveis de ambiente do sistema" -> Selecione a aba "Avançado" -> No canto inferior, selecione "Variáveis de Ambiente..." -> Em "Viariáveis de usuário para SEU_USUARIO" selecione a variável Path -> Selecione "Editar..." -> Selecione "Novo" -> Escreva o equivalente ao seu (C:\Users\SEU_USUARIO\AppData\Local\Android\Sdk\platform-tools) -> Selecione "OK" -> Selecione "OK" -> Selecione "OK" -> Em um novo terminal, de preferência na raiz do projeto, escreva e confirma "adb version", caso tenha retornado, deu tudo certo.
 
 Após todas as configurações, deve-se rodar o android emulado via "Device Manager" do "android-studio", ou conectar o celular com Desenvolvedor ativado no USB do computador.
 Com o emulador rodando ou o celular conectado, deveremos, na raiz do projeto, rodar os seguintes comandos:
 - **npm install**: para instalarmos todas as dependências do projeto
+- **APÓS RODAR O EMULADOR, ANTES DE RODAR O PROJETO**: roda um adb devices e confirma que o device que você está emulando via android-studio está lá. 
 - **npx react-native start --reset-cache** (Pra garantir que nenhum cache interfira)
 - **npx react-native run-android**: rodar esse comando em um outro terminal também na raiz do projeto, enquanto o start --reset-cache está sendo executado.
 
