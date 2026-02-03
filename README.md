@@ -1,97 +1,25 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+### Fluxo do usuário (React-Native)
+Será utilizada a ferramenta "android-studio" para emular a aplicação criada para mobile. Para que a emulação ocorra via "android-studio" na sua máquina, será necessário ativar a virtualização na BIOS do teu PC, é um processo sossegado, basta ver como utilizando o modelo da sua BIOS, ativar e salvar. Pode-se também emular direto no celular, basta ativar o Modo de Desenvolvedor do teu celular, conecta-lo a máquina e rodar a aplicação, deve-se atentar que cada modelo de celular tem uma forma de ativar o Desenvolvimento. Também será necessário a instalação do Java (JDK 17). Para o desenvolvimento da aplicação, a máquina de desenvolvimento estava utilizando o "Java SE Development Kit 17.0.12" (https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html). No android studio, deve-se usar essas configurações SDK (More Actions -> SDK Manager):
+- **SDK PLATFORM**: Android 13.0 ("Tiramisu") - API Level 33 - Revision 3
+- **SDK TOOLS**: 
+	 - Android SDK Build-Tools
+	 - Android SDK Platform-Tools
+	 - Android SDK Command-line Tools (latest)
+	 - Android Emulator
+	 - Android Emulator hypervisor driver (installer)
+Além dessas configurações, deve-se criar um novo device android (More Actions -> Virtual Device Manager -> Create Virtual Device (+)), recomenda-se criar um Pixel 4 (1080 x 2280 440 dpi) e usar a API "API 30 'R'; Android 11.0".
 
-# Getting Started
+**Deve-se adaptar** a raiz/android/local.properties para o teu user e localização do android SDK.
+**Conferir** que, em raiz/src/util/https.util, o baseURL = "http://10.0.2.2:PORT_IGUAL_NODE_EXPRESS/". Exemplo da máquina de desenvolviment: baseURL: "http://10.0.2.2:8080/",
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Após todas as configurações, deve-se rodar o android emulado via "Device Manager" do "android-studio", ou conectar o celular com Desenvolvedor ativado no USB do computador.
+Com o emulador rodando ou o celular conectado, deveremos, na raiz do projeto, rodar os seguintes comandos:
+- **npx react-native start --reset-cache** (Pra garantir que nenhum cache interfira)
+- **npx react-native run-android**: rodar esse comando em um outro terminal também na raiz do projeto, enquanto o start --reset-cache está sendo executado.
 
-## Step 1: Start Metro
+### Logins
+O app foi feito apenas para o usuário básico poder acompanhar as infos do paciente, então o login a ser utilizado será:
+- stake_holder@domain.com senha: stake_holder123 -> Cargo: Stake Holder
+Essas infos serão atualizadas via a aplicação WEB para a equipe da clínica. 
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
