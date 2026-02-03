@@ -14,6 +14,7 @@ Além dessas configurações, deve-se criar um novo device android (More Actions
 
 Após todas as configurações, deve-se rodar o android emulado via "Device Manager" do "android-studio", ou conectar o celular com Desenvolvedor ativado no USB do computador.
 Com o emulador rodando ou o celular conectado, deveremos, na raiz do projeto, rodar os seguintes comandos:
+- **npm install**: para instalarmos todas as dependências do projeto
 - **npx react-native start --reset-cache** (Pra garantir que nenhum cache interfira)
 - **npx react-native run-android**: rodar esse comando em um outro terminal também na raiz do projeto, enquanto o start --reset-cache está sendo executado.
 
